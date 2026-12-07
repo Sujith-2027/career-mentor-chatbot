@@ -55,7 +55,13 @@ app.add_middleware(
 app.include_router(health.router, prefix="/api", tags=["health"])
 app.include_router(chat.router,  prefix="/api/chat",  tags=["chat"])
 app.include_router(documents.router, prefix="/api/documents", tags=["documents"])
-
+@app.get("/", include_in_schema=False)
+def root():
+    return {
+        "status": "ok",
+        "service": "Career Mentor Chatbot API",
+        "docs": "/docs",
+    }
 
 if __name__ == "__main__":
     import uvicorn
