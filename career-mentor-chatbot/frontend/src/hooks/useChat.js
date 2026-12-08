@@ -24,7 +24,7 @@ export function useChat(profile) {
       const data = await sendMessage({ message: text, history, profile })
       setMessages(prev => [...prev, { role: 'assistant', content: data.reply, sources: data.sources }])
     } catch (err) {
-      const msg = err?.response?.data?.detail || 'Something went wrong. Please try again.'
+      const msg = err?.userMessage || err?.response?.data?.detail || 'Something went wrong. Please try again.'
       setError(msg)
       setMessages(prev => [...prev, { role: 'assistant', content: `⚠️ ${msg}` }])
     } finally {

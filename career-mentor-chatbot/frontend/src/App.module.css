@@ -1,12 +1,1 @@
-.layout {
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
-}
-
-.main {
-  flex: 1;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
+.layout{display:flex;min-height:100vh;height:100dvh;overflow:hidden;background:#fbf9f7}.main{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column}@media(max-width:700px){.layout{height:auto;min-height:100dvh;flex-direction:column}.main{min-height:calc(100dvh - 64px)}}

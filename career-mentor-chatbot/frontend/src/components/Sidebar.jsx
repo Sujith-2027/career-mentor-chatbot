@@ -1,41 +1,20 @@
+import { useState } from 'react'
+import { Home, MessageCircle, FileText, ChartNoAxesColumnIncreasing, CalendarCheck, Target, ChevronDown, Sparkles } from 'lucide-react'
 import styles from './Sidebar.module.css'
-
 const NAV = [
-  { id: 'chat',      label: 'Chat',          icon: '💬' },
-  { id: 'resume',    label: 'Resume',         icon: '📄' },
-  { id: 'skillgap',  label: 'Skill Gap',      icon: '📊' },
-  { id: 'interview', label: 'Interview Prep', icon: '🎤' },
+  { id:'home', label:'Overview', icon:Home },
+  { id:'chat', label:'Career chat', icon:MessageCircle },
+  { id:'resume', label:'Resume studio', icon:FileText },
+  { id:'skillgap', label:'Skill gap', icon:ChartNoAxesColumnIncreasing },
+  { id:'interview', label:'Interview prep', icon:CalendarCheck },
 ]
-
-export default function Sidebar({ activePage, onNavigate, profile }) {
-  return (
-    <aside className={styles.sidebar}>
-      <div className={styles.brand}>
-        <span className={styles.brandIcon}>🎓</span>
-        <div>
-          <div className={styles.brandName}>CareerAI</div>
-          <div className={styles.brandSub}>Mentor</div>
-        </div>
-      </div>
-
-      <nav className={styles.nav}>
-        {NAV.map(item => (
-          <button key={item.id}
-            className={`${styles.navItem} ${activePage === item.id ? styles.active : ''}`}
-            onClick={() => onNavigate(item.id)}>
-            <span className={styles.navIcon}>{item.icon}</span>
-            <span className={styles.navLabel}>{item.label}</span>
-          </button>
-        ))}
-      </nav>
-
-      <div className={styles.profile}>
-        <div className={styles.avatar}>{profile.name?.[0]?.toUpperCase() || '?'}</div>
-        <div>
-          <div className={styles.profileName}>{profile.name}</div>
-          <div className={styles.profileRole}>{profile.targetRole || 'Exploring options'}</div>
-        </div>
-      </div>
-    </aside>
-  )
+export default function Sidebar({activePage,onNavigate,profile}) {
+  const [open,setOpen]=useState(false)
+  return <aside className={styles.sidebar}>
+    <button className={styles.brand} onClick={()=>onNavigate('home')}><span className={styles.brandMark}><Sparkles size={22}/></span><span>Career<span>AI</span></span></button>
+    <nav className={styles.nav}>{NAV.map(({id,label,icon:Icon})=><button key={id} className={`${styles.navItem} ${activePage===id?styles.active:''}`} onClick={()=>onNavigate(id)}><Icon size={20}/><span>{label}</span></button>)}</nav>
+    <div className={styles.progressCard}><div className={styles.progressTitle}><Target size={19}/> Career progress</div><p>Keep going! You’re building real career momentum.</p><div className={styles.progressTrack}><span/></div><strong>60%</strong><ul><li>✓ Resume reviewed</li><li>✓ Skill gap analyzed</li><li className={styles.todo}>○ Interview practice</li></ul></div>
+    <button className={styles.profile} onClick={()=>setOpen(v=>!v)}><span className={styles.avatar}>{profile.name?.[0]?.toUpperCase()||'A'}</span><span className={styles.profileText}><strong>{profile.name}</strong><small>{profile.targetRole||'Student'}</small></span><ChevronDown size={17}/></button>
+    {open&&<div className={styles.profileMenu}><span>{profile.education||'Education not specified'}</span><button onClick={()=>{setOpen(false);onNavigate('home')}}>Back to overview</button></div>}
+  </aside>
 }
