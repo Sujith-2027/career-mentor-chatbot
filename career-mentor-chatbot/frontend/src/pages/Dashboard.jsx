@@ -1,9 +1,9 @@
-import { ArrowRight, Bell, BookOpen, BriefcaseBusiness, CalendarCheck, ChartNoAxesColumnIncreasing, Check, Compass, FileText, Layers, MessageCircle, Sparkles, Target, TrendingUp, UserRound } from 'lucide-react'
+import { ArrowRight, Bell, BookOpen, BriefcaseBusiness, CalendarCheck, BarChart3, Check, Compass, FileText, Layers, MessageCircle, Sparkles, Target, TrendingUp, UserRound } from 'lucide-react'
 import styles from './Dashboard.module.css'
 
 const actions = [
   { id: 'resume', title: 'Resume review', desc: 'Get thoughtful feedback and make your experience stand out.', cta: 'Review my resume', icon: FileText, tone: 'lavender' },
-  { id: 'skillgap', title: 'Skill roadmap', desc: 'Find your skill gaps and build a practical learning plan.', cta: 'View my roadmap', icon: ChartNoAxesColumnIncreasing, tone: 'peach' },
+  { id: 'skillgap', title: 'Skill roadmap', desc: 'Find your skill gaps and build a practical learning plan.', cta: 'View my roadmap', icon: BarChart3, tone: 'peach' },
   { id: 'interview', title: 'Interview practice', desc: 'Practice real questions and get ready to feel confident.', cta: 'Start a practice session', icon: CalendarCheck, tone: 'mint' },
 ]
 
