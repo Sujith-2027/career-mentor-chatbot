@@ -74,3 +74,6 @@
   font-size: .75rem;
   color: var(--text3);
 }
+
+/* CareerAI Glass */
+.assistant .bubble{background:var(--bg2);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-color:var(--border);box-shadow:0 10px 30px rgba(0,70,80,.1)}.user .bubble{background:rgba(0,100,124,.2);border:1px solid rgba(0,100,124,.35);color:var(--text);backdrop-filter:var(--glass)}.user .strong{color:var(--accent)}.userAvatar{background:var(--accent)}.inlineCode{background:rgba(0,100,124,.1)}

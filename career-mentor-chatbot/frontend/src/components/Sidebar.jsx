@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Home, MessageCircle, FileText, BarChart3, CalendarCheck, Target, ChevronDown, Sparkles } from 'lucide-react'
+import { Home, MessageCircle, FileText, BarChart3, CalendarCheck, ChevronDown } from 'lucide-react'
 import styles from './Sidebar.module.css'
 
 const NAV = [
@@ -16,7 +16,7 @@ export default function Sidebar({ activePage, onNavigate, profile }) {
   return (
     <aside className={styles.sidebar}>
       <button className={styles.brand} onClick={() => onNavigate('home')}>
-        <span className={styles.brandMark}><Sparkles size={22} /></span>
+        <img className={styles.brandMark} src="/logo.jpg" alt="" />
         <span>Career<span>AI</span></span>
       </button>
 
@@ -32,18 +32,6 @@ export default function Sidebar({ activePage, onNavigate, profile }) {
           </button>
         ))}
       </nav>
-
-      <div className={styles.progressCard}>
-        <div className={styles.progressTitle}><Target size={19} /> Career progress</div>
-        <p>Keep going! You’re building real career momentum.</p>
-        <div className={styles.progressTrack}><span /></div>
-        <strong>60%</strong>
-        <ul>
-          <li>✓ Resume reviewed</li>
-          <li>✓ Skill gap analyzed</li>
-          <li className={styles.todo}>○ Interview practice</li>
-        </ul>
-      </div>
 
       <button className={styles.profile} onClick={() => setOpen(v => !v)}>
         <span className={styles.avatar}>{profile.name?.[0]?.toUpperCase() || 'A'}</span>

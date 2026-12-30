@@ -89,3 +89,6 @@ input::placeholder { color: var(--text3); }
 }
 .next:hover { opacity: .88; }
 .error { color: var(--accent3); font-size: .85rem; margin-top: -.75rem; }
+
+/* CareerAI Glass */
+.wrapper{background:transparent}.card{background:var(--bg2);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-color:var(--border);border-radius:24px;box-shadow:0 24px 60px rgba(0,70,80,.16)}.title{background:none;-webkit-text-fill-color:currentColor;color:var(--text)}.logo img{width:64px;height:64px;border-radius:16px}.chip.selected{background:rgba(0,100,124,.16);border-color:var(--accent);color:var(--accent)}

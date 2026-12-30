@@ -31,7 +31,7 @@ export default function ProfileSetup({ onComplete }) {
     if (step === 1) {
       if (!data.targetRole.trim() || data.targetRole.trim().length < 3 || !hasMeaningfulWords(data.targetRole)) { setError('Please enter a meaningful target role, such as Data Analyst or UX Designer.'); return }
       const skills = data.skills.split(',').map(s => s.trim()).filter(Boolean)
-      if (skills.some(skill => skill.length < 2 || !hasMeaningfulWords(skill))) { setError('One or more skills look incomplete. Enter skills such as Python, SQL, or communication.'); return }
+      if (skills.some(skill => !/[a-z]/i.test(skill))) { setError('One or more skills look incomplete. Enter skills such as Python, SQL, or communication.'); return }
     }
     if (step < 2) setStep(s => s + 1)
     else {
@@ -47,7 +47,7 @@ export default function ProfileSetup({ onComplete }) {
       <div className={styles.card}>
         {/* Header */}
         <div className={styles.header}>
-          <div className={styles.logo}>🎓</div>
+          <div className={styles.logo}><img src="/logo.jpg" alt="" /></div>
           <h1 className={styles.title}>Career Mentor AI</h1>
           <p className={styles.sub}>Your personalised AI career guide</p>
         </div>

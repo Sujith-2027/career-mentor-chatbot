@@ -80,3 +80,6 @@
 }
 .sendBtn:hover:not(:disabled) { opacity: .85; }
 .sendBtn:disabled { opacity: .35; cursor: default; }
+
+/* CareerAI Glass */
+.page{background:transparent}.header,.inputBar{background:transparent}.textarea,.suggestion,.clearBtn{background:var(--bg2);backdrop-filter:var(--glass);-webkit-backdrop-filter:var(--glass);border-color:var(--border)}

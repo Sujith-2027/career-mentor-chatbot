@@ -1,4 +1,4 @@
-import { ArrowRight, Bell, BookOpen, BriefcaseBusiness, CalendarCheck, BarChart3, Check, Compass, FileText, Layers, MessageCircle, Sparkles, Target, TrendingUp, UserRound } from 'lucide-react'
+import { ArrowRight, BookOpen, BriefcaseBusiness, CalendarCheck, BarChart3, Check, Compass, FileText, Layers, MessageCircle, Sparkles, Target, TrendingUp } from 'lucide-react'
 import styles from './Dashboard.module.css'
 
 const actions = [
@@ -15,20 +15,14 @@ export default function Dashboard({ profile, onNavigate }) {
     <div className={styles.dashboard}>
       <header className={styles.topbar}>
         <div>
-          <p className={styles.eyebrow}>YOUR CAREER, WITH A PLAN</p>
-          <h1>Good afternoon, {firstName} <span>👋</span></h1>
+          <h1>Welcome, {firstName}</h1>
           <p className={styles.subtitle}>Let’s make your next move a confident one.</p>
-        </div>
-        <div className={styles.topActions}>
-          <button aria-label="Notifications"><Bell size={20} /></button>
-          <div className={styles.topAvatar}><UserRound size={21} /></div>
         </div>
       </header>
 
       <div className={styles.heroRow}>
         <section className={styles.hero}>
           <div className={styles.heroCopy}>
-            <span className={styles.pill}><Sparkles size={14} /> YOUR NEXT CHAPTER</span>
             <h2>Your next move<br />starts here.</h2>
             <p>Personalized guidance to build in-demand skills, strengthen your resume, and feel ready for what’s next.</p>
             <button className={styles.primary} onClick={() => onNavigate('chat')}>
@@ -36,41 +30,12 @@ export default function Dashboard({ profile, onNavigate }) {
             </button>
           </div>
 
-          <div className={styles.heroArt} aria-hidden="true">
-            <div className={styles.sun} />
-            <div className={`${styles.step} ${styles.stepOne}`} />
-            <div className={`${styles.step} ${styles.stepTwo}`} />
-            <div className={`${styles.step} ${styles.stepThree}`} />
-            <div className={styles.person}>●<span /></div>
-            <div className={styles.flag}>⚑</div>
-            <div className={styles.plant}>✳</div>
-          </div>
-        </section>
-
-        <aside className={styles.momentum}>
-          <div className={styles.cardHeading}>
-            <TrendingUp size={20} />
-            <h3>Your momentum</h3>
-          </div>
-          <div className={styles.progressRing}>
-            <div>
-              <strong>3 <small>of 5</small></strong>
-              <span>weekly goals</span>
-            </div>
-          </div>
-          <ul>
-            <li><Check /> Review and improve resume</li>
-            <li><Check /> Analyze skill gap</li>
-            <li><Check /> Complete interview practice</li>
-            <li className={styles.pending}><span /> Learn a new skill (1 hr)</li>
-            <li className={styles.pending}><span /> Explore a career path</li>
-          </ul>
-        </aside>
+          </section>
       </div>
 
       <section className={styles.section}>
         <div className={styles.sectionHead}>
-          <h2>Pick up where you left off</h2>
+          <h2>Choose a tool</h2>
           <span>Small steps add up</span>
         </div>
         <div className={styles.actionGrid}>
